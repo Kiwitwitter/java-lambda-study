@@ -35,7 +35,7 @@ public class Exercise02_FunctionalInterfaces {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: 检查 s == null || s.isEmpty()
-        Predicate<String> isNullOrEmpty = null;
+        Predicate<String> isNullOrEmpty = s -> s == null || s.isEmpty();
 
         // 验证代码
         assertThat(isNullOrEmpty.test(null)).isTrue();
@@ -52,9 +52,9 @@ public class Exercise02_FunctionalInterfaces {
 
         // TODO: 使用isPositive和isEven组合出新的Predicate
         // 提示: 使用 .and(), .or(), .negate() 方法
-        Predicate<Integer> isPositiveAndEven = null;      // 正偶数
-        Predicate<Integer> isPositiveOrEven = null;       // 正数或偶数
-        Predicate<Integer> isNotPositive = null;          // 非正数
+        Predicate<Integer> isPositiveAndEven = isPositive.and(isEven);      // 正偶数
+        Predicate<Integer> isPositiveOrEven = isPositive.or(isEven);       // 正数或偶数
+        Predicate<Integer> isNotPositive = isPositive.negate();          // 非正数
 
         // 验证代码
         assertThat(isPositiveAndEven.test(4)).isTrue();
@@ -78,7 +78,7 @@ public class Exercise02_FunctionalInterfaces {
         // 目标: 创建一个Function，获取字符串的长度
 
         // TODO: 将下面的null替换为Lambda表达式
-        Function<String, Integer> stringLength = null;
+        Function<String, Integer> stringLength = String::length;
 
         // 验证代码
         assertThat(stringLength.apply("hello")).isEqualTo(5);
@@ -94,8 +94,8 @@ public class Exercise02_FunctionalInterfaces {
 
         // TODO: 组合上述Function
         // 提示: andThen是先执行自己再执行参数，compose是先执行参数再执行自己
-        Function<String, Integer> lengthThenDouble = null;   // 先取长度，再乘2
-        Function<Integer, Integer> doubleThenDouble = null;  // 乘2再乘2（乘4）
+        Function<String, Integer> lengthThenDouble = stringLength.andThen(doubleIt);   // 先取长度，再乘2
+        Function<Integer, Integer> doubleThenDouble = doubleIt.andThen(doubleIt);  // 乘2再乘2（乘4）
 
         // 验证代码
         assertThat(lengthThenDouble.apply("hello")).isEqualTo(10);  // 5 * 2
@@ -112,7 +112,7 @@ public class Exercise02_FunctionalInterfaces {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: Consumer没有返回值，使用 results.add(...)
-        Consumer<String> addToList = null;
+        Consumer<String> addToList = results::add;
 
         // 验证代码
         addToList.accept("a");
@@ -131,7 +131,7 @@ public class Exercise02_FunctionalInterfaces {
         Consumer<String> logEnd = s -> log.add("End: " + s);
 
         // TODO: 组合上述Consumer，先执行logStart再执行logEnd
-        Consumer<String> logBoth = null;
+        Consumer<String> logBoth = logStart.andThen(logEnd);
 
         // 验证代码
         logBoth.accept("Task");
@@ -147,8 +147,8 @@ public class Exercise02_FunctionalInterfaces {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: Supplier没有参数，直接返回值 () -> ...
-        Supplier<String> defaultMessage = null;             // 返回 "N/A"
-        Supplier<List<Integer>> emptyList = null;           // 返回新的空ArrayList
+        Supplier<String> defaultMessage = () -> "N/A";             // 返回 "N/A"
+        Supplier<List<Integer>> emptyList = () -> new ArrayList<>();           // 返回新的空ArrayList
 
         // 验证代码
         assertThat(defaultMessage.get()).isEqualTo("N/A");
@@ -164,8 +164,8 @@ public class Exercise02_FunctionalInterfaces {
         // 目标: UnaryOperator是特殊的Function<T, T>，输入输出类型相同
 
         // TODO: 将下面的null替换为Lambda表达式
-        UnaryOperator<String> addExclamation = null;        // 在字符串末尾加 "!"
-        UnaryOperator<Integer> square = null;               // 计算平方
+        UnaryOperator<String> addExclamation = s -> s.concat("!");        // 在字符串末尾加 "!"
+        UnaryOperator<Integer> square = n -> n * n;               // 计算平方
 
         // 验证代码
         assertThat(addExclamation.apply("Hello")).isEqualTo("Hello!");
@@ -180,8 +180,8 @@ public class Exercise02_FunctionalInterfaces {
         // 目标: BinaryOperator是特殊的BiFunction<T, T, T>
 
         // TODO: 将下面的null替换为Lambda表达式
-        BinaryOperator<Integer> max = null;                 // 返回较大的数
-        BinaryOperator<String> concat = null;               // 连接两个字符串
+        BinaryOperator<Integer> max = (a,b) -> Math.max(a, b);                 // 返回较大的数
+        BinaryOperator<String> concat = (a,b) -> a.concat(b);               // 连接两个字符串
 
         // 验证代码
         assertThat(max.apply(3, 7)).isEqualTo(7);
@@ -198,7 +198,7 @@ public class Exercise02_FunctionalInterfaces {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 创建一个BiFunction，将姓和名组合成完整姓名
-        BiFunction<String, String, String> fullName = null;
+        BiFunction<String, String, String> fullName = (a,b) -> a.concat(" "+ b );
 
         // 验证代码
         assertThat(fullName.apply("John", "Doe")).isEqualTo("John Doe");
@@ -212,7 +212,7 @@ public class Exercise02_FunctionalInterfaces {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 判断字符串是否以指定前缀开头
-        BiPredicate<String, String> startsWith = null;
+        BiPredicate<String, String> startsWith = (a,b) -> a.startsWith(b);
 
         // 验证代码
         assertThat(startsWith.test("Hello World", "Hello")).isTrue();
@@ -227,10 +227,10 @@ public class Exercise02_FunctionalInterfaces {
         // 目标: 使用原始类型特化版本避免自动装箱
 
         // TODO: 将下面的null替换为Lambda表达式
-        IntPredicate isOdd = null;                          // 判断是否为奇数
-        IntFunction<String> intToString = null;             // int转String
-        IntUnaryOperator triple = null;                     // 乘以3
-        IntBinaryOperator subtract = null;                  // 相减
+        IntPredicate isOdd = n -> n % 2 == 1;                          // 判断是否为奇数
+        IntFunction<String> intToString = String::valueOf;             // int转String
+        IntUnaryOperator triple = n -> n*3;                     // 乘以3
+        IntBinaryOperator subtract = (a,b) -> a - b;                  // 相减
 
         // 验证代码
         assertThat(isOdd.test(5)).isTrue();

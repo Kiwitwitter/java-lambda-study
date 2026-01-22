@@ -32,7 +32,7 @@ public class Exercise01_BasicLambda {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: () -> { ... }
-        Runnable runnable = null;
+        Runnable runnable = () -> flag[0] = true;
 
         // 验证代码
         runnable.run();
@@ -46,7 +46,7 @@ public class Exercise01_BasicLambda {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: 单参数时可以省略括号 s -> ...
-        java.util.function.Function<String, String> toUpperCase = null;
+        java.util.function.Function<String, String> toUpperCase = s -> s.toUpperCase();
 
         // 验证代码
         assertThat(toUpperCase.apply("hello")).isEqualTo("HELLO");
@@ -60,7 +60,7 @@ public class Exercise01_BasicLambda {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: (a, b) -> ...
-        BiFunction<Integer, Integer, Integer> add = null;
+        BiFunction<Integer, Integer, Integer> add = (a,b) -> a + b;
 
         // 验证代码
         assertThat(add.apply(3, 5)).isEqualTo(8);
@@ -75,7 +75,7 @@ public class Exercise01_BasicLambda {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: (s1, s2) -> ... 比较s1.length()和s2.length()
-        Comparator<String> byLength = null;
+        Comparator<String> byLength = (s1, s2) -> s1.length() - s2.length();
 
         // 验证代码
         words.sort(byLength);
@@ -89,7 +89,8 @@ public class Exercise01_BasicLambda {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: 使用大括号 { } 包含多行代码，需要显式return
-        java.util.function.Function<String, Integer> countVowels = null;
+        java.util.function.Function<String, Integer> countVowels = s -> (int)s.toUpperCase().chars()
+        .filter(c -> "AEIOU".indexOf(c) >= 0).count();
 
         // 验证代码
         assertThat(countVowels.apply("hello")).isEqualTo(2);      // e, o
@@ -105,7 +106,7 @@ public class Exercise01_BasicLambda {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: 使用prefix变量拼接name
-        java.util.function.Function<String, String> greeter = null;
+        java.util.function.Function<String, String> greeter = s -> prefix + s;
 
         // 验证代码
         assertThat(greeter.apply("World")).isEqualTo("Hello, World");
@@ -126,7 +127,7 @@ public class Exercise01_BasicLambda {
         // };
 
         // TODO: 将下面的null替换为等价的Lambda表达式
-        BinaryOperator<Integer> multiply = null;
+        BinaryOperator<Integer> multiply = (a,b) -> a * b;;
 
         // 验证代码
         assertThat(multiply.apply(3, 4)).isEqualTo(12);
@@ -141,7 +142,7 @@ public class Exercise01_BasicLambda {
 
         // TODO: 将下面的null替换为Lambda表达式
         // 提示: 实现降序排序，不需要声明参数类型
-        Comparator<Integer> descending = null;
+        Comparator<Integer> descending = (a, b) -> b - a;
 
         // 验证代码
         numbers.sort(descending);
